@@ -1,0 +1,61 @@
+/* assets/css/style.css - estilo moderno e simples */
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071028 0%, #0e1722 100%);
+  color:#e6eef6;
+  min-height:100vh;
+}
+
+/* container */
+.container{max-width:1100px;margin:40px auto;padding:20px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+h1{margin:0;font-size:1.6rem;letter-spacing:0.3px}
+.btn{
+  display:inline-block;padding:8px 12px;border-radius:8px;background:var(--glass);color:var(--muted);text-decoration:none;border:1px solid rgba(255,255,255,0.03);
+  transition:all .18s ease;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#5b21b6);color:#fff;border:none}
+.btn.danger{background:transparent;color:#ff6b6b;border:1px solid rgba(255,107,107,0.12)}
+
+/* grid of cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+.card-img{height:150px;background:#071026;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.placeholder{color:var(--muted);font-size:0.95rem}
+
+/* card body */
+.card-body h2{margin:0 0 6px 0;font-size:1.05rem}
+.price{font-weight:700;margin:6px 0;color:#a7f3d0}
+.cat{color:var(--muted);font-size:0.9rem;margin-bottom:10px}
+.actions{display:flex;gap:8px}
+
+/* form */
+.form-page{max-width:700px}
+.form-card{display:flex;flex-direction:column;gap:12px;padding:18px}
+label{display:block;font-size:0.9rem;color:var(--muted)}
+input[type="text"], input[type="file"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+/* imagem atual */
+.current-img img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+
+/* small responsive */
+@media(max-width:620px){
+  .topbar{flex-direction:column;gap:12px;align-items:flex-start}
+}
+
+/* animations */
+.fade-in{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-up{animation:slideUp .4s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
